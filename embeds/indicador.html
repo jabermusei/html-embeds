@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Indicador Dinâmico</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script defer src="../assets/js/main.js"></script>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Indicador</span>
+    <div class="kpi">
+      <div class="value" id="kpi-value">84</div>
+      <div class="unit">/ 100</div>
+    </div>
+    <p id="kpi-caption">Percentual de estudos que citam museus em DTIs.</p>
+  </div>
+  <script>
+    // Permite ajustar via querystring, ex: ?v=72&caption=Novos%20dados
+    const params = new URLSearchParams(location.search);
+    const v = params.get('v'); if(v){ setValue('kpi-value', v); }
+    const c = params.get('caption'); if(c){ setText('kpi-caption', c); }
+  </script>
+</body>
+</html>
